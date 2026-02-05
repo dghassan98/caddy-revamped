@@ -1,0 +1,37 @@
+# Caddy data and config folders
+caddy_data/
+caddy_config/
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Certificates and sensitive data
+certificates/
+*.crt
+*.key
+*.pem
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak

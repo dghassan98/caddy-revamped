@@ -1,0 +1,27 @@
+services:
+  caddy:
+    build: .
+    container_name: caddy_revamped
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "80:80"    # HTTP
+      - "443:443"  # HTTPS
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:rw
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+    environment:
+      - ACME_AGREE=true
+      - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
+    networks:
+      - caddy_network
+      
+volumes:
+  caddy_data:
+  caddy_config:
+  
+networks:
+  caddy_network:
+    driver: bridge
